@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: kargo-simple
+  namespace: argocd
+spec:
+  generators:
+  - list:
+      elements:
+      - stage: dev
+      - stage: staging
+      - stage: prod
+  template:
+    metadata:
+      name: kargo-simple-{{stage}}
+      annotations:
+        kargo.akuity.io/authorized-stage: kargo-simple:{{stage}}
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/michaelprice232-synth/kargo-simple
+        targetRevision: main
+        path: env/{{stage}}
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: kargo-simple-{{stage}}
+      syncPolicy:
+        syncOptions:
+        - CreateNamespace=true
