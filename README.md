@@ -87,7 +87,7 @@ a path in a Git repository automatically (e.g. using auto-sync).
    in the `kargo-simple` Project.
 
    ```shell
-   kargo create credentials github-creds \
+   kargo create repo-credentials github-creds \
      --project kargo-simple \
      --git \
      --username <yourgithubusername> \
