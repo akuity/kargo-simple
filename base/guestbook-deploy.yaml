@@ -14,7 +14,7 @@ spec:
         app: guestbook-simple
     spec:
       containers:
-      - image: ghcr.io/akuity/guestbook:latest
+      - image: ghcr.io/michaelprice232-synth/guestbook:latest
         name: guestbook-simple
         ports:
         - name: http
